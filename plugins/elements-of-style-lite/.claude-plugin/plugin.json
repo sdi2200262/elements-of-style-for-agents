@@ -1,0 +1,17 @@
+{
+  "name": "elements-of-style-lite",
+  "description": "Plain, concise communication and documents for everyday work in Claude, without the guidance for code.",
+  "version": "1.0.0",
+  "author": {
+    "name": "CobuterMan"
+  },
+  "homepage": "https://github.com/sdi2200262/elements-of-style-for-agents",
+  "repository": "https://github.com/sdi2200262/elements-of-style-for-agents",
+  "license": "CC0-1.0",
+  "keywords": [
+    "style",
+    "writing",
+    "plain-english",
+    "communication"
+  ]
+}

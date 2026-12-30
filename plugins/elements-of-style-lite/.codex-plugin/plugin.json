@@ -1,14 +1,12 @@
 {
-  "name": "elements-of-style",
-  "description": "Plain, concise communication and authored prose for Codex.",
-  "version": "1.2.1",
+  "name": "elements-of-style-lite",
+  "description": "Plain, concise communication and documents for everyday work in Codex, without the guidance for code.",
+  "version": "1.0.0",
   "author": {
     "name": "CobuterMan"
   },
   "homepage": "https://github.com/sdi2200262/elements-of-style-for-agents",
   "repository": "https://github.com/sdi2200262/elements-of-style-for-agents",
   "license": "CC0-1.0",
-  "skills": [
-    "./codex/skills/"
-  ]
+  "skills": "./skills/"
 }

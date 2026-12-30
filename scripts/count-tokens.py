@@ -8,8 +8,8 @@ from pathlib import Path
 DEFAULT_FILES = [
     "AGENTS.md",
     "CLAUDE.md",
-    "claude/skills/elements-of-style/SKILL.md",
-    "codex/skills/elements-of-style/SKILL.md",
+    "plugins/elements-of-style/skills/elements-of-style/SKILL.md",
+    "plugins/elements-of-style-lite/skills/elements-of-style-lite/SKILL.md",
 ]
 
 
@@ -39,8 +39,8 @@ def main() -> int:
         return 1
 
     print(f"Tokenizer: {args.encoding}")
-    print(f"{'File':<40} | {'Tokens':<8} | {'Words':<8} | {'Chars':<8}")
-    print("-" * 72)
+    print(f"{'File':<72} | {'Tokens':<8} | {'Words':<8} | {'Chars':<8}")
+    print("-" * 104)
 
     failed = False
     for p in files_to_check:
@@ -49,7 +49,7 @@ def main() -> int:
         tokens = count_tokens(content, args.encoding)
         words = len(content.split())
         chars = len(content)
-        print(f"{str(rel_path):<40} | {tokens:<8} | {words:<8} | {chars:<8}")
+        print(f"{str(rel_path):<72} | {tokens:<8} | {words:<8} | {chars:<8}")
 
         if args.max_tokens and tokens > args.max_tokens:
             print(f"ERROR: {rel_path} exceeded limit ({tokens} > {args.max_tokens})", file=sys.stderr)

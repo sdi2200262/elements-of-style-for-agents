@@ -18,20 +18,20 @@ jobs:
           from pathlib import Path
           root = Path.cwd()
           marketplace = json.loads((root / '.claude-plugin/marketplace.json').read_text())
-          manifests = [json.loads((root / f'.{agent}-plugin/plugin.json').read_text())
-                       for agent in ('claude', 'codex')]
-          for manifest in manifests:
-              entry = next(item for item in marketplace['plugins']
-                           if item['name'] == manifest['name'])
-              for field in ('name', 'version', 'license', 'homepage', 'repository', 'author'):
-                  assert entry[field] == manifest[field], f"Mismatched {field}"
-              assert entry['source'] == './'
-              for folder in manifest['skills']:
-                  assert list((root / folder).glob('*/SKILL.md')), f"Missing skills: {folder}"
-              if 'hooks' in manifest:
-                  assert (root / manifest['hooks']).is_file(), 'Missing hook registration'
-          assert manifests[0]['name'] == manifests[1]['name']
-          print('Marketplace metadata and assistant paths agree.')
+          entries = marketplace['plugins']
+          folders = {path.name for path in (root / 'plugins').iterdir() if path.is_dir()}
+          assert {entry['name'] for entry in entries} == folders, 'Marketplace and plugins/ differ'
+          for entry in entries:
+              name = entry['name']
+              assert entry['source'] == f'./plugins/{name}', f'{name}: unexpected source'
+              plugin = root / 'plugins' / name
+              for agent in ('claude', 'codex'):
+                  manifest = json.loads((plugin / f'.{agent}-plugin/plugin.json').read_text())
+                  for field in ('name', 'version', 'license', 'homepage', 'repository', 'author'):
+                      assert entry[field] == manifest[field], f'{name}: mismatched {field} for {agent}'
+              skill = (plugin / 'skills' / name / 'SKILL.md').read_text()
+              assert skill.startswith(f'---\nname: {name}\n'), f'{name}: mismatched skill name'
+          print('Marketplace metadata and plugin folders agree.')
           PYTHON
 
       - name: Install uv
@@ -43,13 +43,5 @@ jobs:
         run: |
           uv run --with tiktoken python3 scripts/count-tokens.py --max-tokens 2000
 
-      - name: Check skill copies match
-        run: |
-          diff claude/skills/elements-of-style/SKILL.md codex/skills/elements-of-style/SKILL.md
-          diff AGENTS.md CLAUDE.md
-
-      - name: Validate JSON manifests
-        run: |
-          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
-          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
-          python3 -m json.tool .codex-plugin/plugin.json > /dev/null
+      - name: Check snippet copies match
+        run: diff AGENTS.md CLAUDE.md

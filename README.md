@@ -8,8 +8,16 @@ The same principles guide authored prose, adapted to its reader, purpose, and se
 
 ## Install
 
-Install the plugin in each assistant you use. Each install adds the
-`elements-of-style` skill from the same marketplace.
+The marketplace has two plugins. Each installs separately and adds one skill, so
+choose the one that fits your work:
+
+| Plugin | Use it for |
+| --- | --- |
+| `elements-of-style` | Software work: the full guide, including code comments, commits, pull requests, and bug reports |
+| `elements-of-style-lite` | Everyday work and documents: the same guide without the parts about code |
+
+Install your choice in each assistant you use. For the lite version, replace
+`elements-of-style@` with `elements-of-style-lite@` in the commands below.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -34,6 +42,17 @@ codex plugin add elements-of-style@elements-of-style-for-agents
 ```
 
 Start a new Codex session after installation.
+
+</details>
+
+<details>
+<summary><strong>Claude app</strong></summary>
+
+Zip the skill's folder, such as
+[`elements-of-style-lite`](plugins/elements-of-style-lite/skills/elements-of-style-lite),
+and upload it as a skill in Claude's settings. On a Team or Enterprise plan, an
+owner can upload it for everyone in the organization settings. Upload it again to
+update it.
 
 </details>
 
@@ -63,8 +82,9 @@ tokenizer:
 
 | File | Role | Tokens | Words |
 | --- | --- | --- | --- |
-| `AGENTS.md` | Standalone snippet | 707 | 596 |
-| `SKILL.md` | Full skill | 1250 | 1049 |
+| `AGENTS.md` | Standalone snippet | 766 | 645 |
+| `elements-of-style` | Full skill | 1309 | 1098 |
+| `elements-of-style-lite` | Lite skill | 1132 | 951 |
 
 ## License
 

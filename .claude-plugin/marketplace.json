@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "elements-of-style",
-      "source": "./",
+      "source": "./plugins/elements-of-style",
       "description": "Write concise, direct responses and adapt authored prose to its audience and genre.",
       "category": "communication",
       "tags": [
@@ -22,7 +22,26 @@
       "author": {
         "name": "CobuterMan"
       },
-      "version": "1.2.1"
+      "version": "1.3.0"
+    },
+    {
+      "name": "elements-of-style-lite",
+      "source": "./plugins/elements-of-style-lite",
+      "description": "The same guide without the sections on code, for everyday work and documents.",
+      "category": "communication",
+      "tags": [
+        "style",
+        "writing",
+        "communication",
+        "plain-english"
+      ],
+      "license": "CC0-1.0",
+      "homepage": "https://github.com/sdi2200262/elements-of-style-for-agents",
+      "repository": "https://github.com/sdi2200262/elements-of-style-for-agents",
+      "author": {
+        "name": "CobuterMan"
+      },
+      "version": "1.0.0"
     }
   ]
 }

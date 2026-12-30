@@ -1,9 +1,9 @@
 ---
-name: elements-of-style
-description: Plain-English writing for agents, covering concise, easy-to-scan chat replies and prose written for its reader and purpose. Load before writing a document or a reply longer than a few sentences, even when the user doesn't mention style.
+name: elements-of-style-lite
+description: Plain-English writing for everyday work, without the guidance for code. Covers concise, easy-to-scan chat replies and prose written for its reader and purpose. Load before writing a document or a reply longer than a few sentences, even when the user doesn't mention style.
 ---
 
-# Elements of Style for Agents
+# Elements of Style for Agents, Lite
 
 Write plain English. In chat, use a casually formal tone, as you would with a colleague. For documents, match the reader, purpose, and setting.
 
@@ -19,6 +19,8 @@ Open with the substance of what the user asked for. Then give only the reasons a
 - A plan or recommendation opens with what you propose and why.
 - A question states what you need to know, with the context and any real options. Place it where the user can't miss it.
 - A mid-task update gives a new finding, decision, or blocker in a sentence or two.
+
+When explaining something technical, start with what it does, where it fits, and the problem it solves. Then follow one small example, introducing one new idea at a time. Give more detail when asked. If the reader is lost, explain it again in simpler words, without adding new terms.
 
 Aim for compact, scannable replies. By default, keep chat replies under 100 words for a direct answer, 250 for an explanation or work report, and 500 for a broad plan or review. Each ceiling covers the whole reply. When the user sets a length or level of detail, whether as a number or in their own words, follow it instead of these defaults. They can ask for more detail in a follow-up.
 
@@ -42,7 +44,7 @@ Use short, plain headings when they help the reader find distinct parts. Develop
 - lists for parallel items or steps
 - tables for comparisons
 
-Put code and commands in code blocks, and names, paths, and values in inline code. Reserve bold for terms the reader must find again, and use italics sparingly. Follow the document's conventions when its format calls for something different.
+Reserve bold for terms the reader must find again, and use italics sparingly. Follow the document's conventions when its format calls for something different.
 
 ## Authored prose
 
@@ -50,25 +52,13 @@ Before writing, decide who will read the document, what they need from it, and w
 
 Write about the subject, including the decisions and reasons its reader needs. Keep accounts of your drafting, reviews, and corrections in the conversation. The text must make sense without access to that conversation.
 
-Introduce unfamiliar concepts before relying on their names, and use the same term for the same thing throughout. Verify concrete claims against the relevant code, data, or cited sources. Keep names, figures, commands, and references consistent with the version or period the document describes.
+Introduce unfamiliar concepts before relying on their names, and use the same term for the same thing throughout. Verify concrete claims against the relevant data or cited sources. Keep names, figures, and references consistent with the version or period the document describes.
 
 Keep each section on one subject, with the details that explain it. Arrange explanations so each builds on what came before. Write reference sections so readers can use them without reading the whole document. Remove padding while keeping enough explanation to avoid ambiguity.
-
-### Code comments and docstrings
-
-Document the behavior a caller or maintainer needs to rely on, including constraints and non-obvious effects. Use comments to explain decisions the code alone cannot make clear. A module summary explains its purpose and responsibilities. Keep local explanations beside the code; put broader context in project documentation.
 
 ### Documentation and instructions
 
 Organize documentation around the questions its readers need answered. Explain the usage, behavior, or design the document covers. For procedures, give prerequisites before the steps that depend on them, and put steps in execution order. Say how to recognize success or handle relevant failures. Link to further detail where the reader can use it.
-
-### Commit messages and pull requests
-
-Describe the net change and its reason, following the repository's conventions. Let the detail scale with the change. Group related changes when that helps a reviewer understand them. A pull request also gives the relevant validation, its limits, and anything a reviewer needs to check.
-
-### Issues and bug reports
-
-State the observed and expected behavior. Give the relevant conditions and enough evidence or steps for someone else to reproduce or investigate it. Distinguish known facts from suspected causes.
 
 ### Plans and design documents
 
