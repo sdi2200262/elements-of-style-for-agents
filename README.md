@@ -84,7 +84,7 @@ tokenizer:
 | --- | --- | --- | --- |
 | `AGENTS.md` | Standalone snippet | 766 | 645 |
 | `elements-of-style` | Full skill | 1309 | 1098 |
-| `elements-of-style-lite` | Lite skill | 1132 | 951 |
+| `elements-of-style-lite` | Lite skill | 1124 | 945 |
 
 ## License
 

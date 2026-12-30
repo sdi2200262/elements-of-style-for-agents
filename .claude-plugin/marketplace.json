@@ -27,7 +27,7 @@
     {
       "name": "elements-of-style-lite",
       "source": "./plugins/elements-of-style-lite",
-      "description": "The same guide without the sections on code, for everyday work and documents.",
+      "description": "Plain, concise replies and documents for everyday work.",
       "category": "communication",
       "tags": [
         "style",
@@ -41,7 +41,7 @@
       "author": {
         "name": "CobuterMan"
       },
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

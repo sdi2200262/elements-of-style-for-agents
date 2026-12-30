@@ -1,7 +1,7 @@
 {
   "name": "elements-of-style-lite",
-  "description": "Plain, concise communication and documents for everyday work in Claude, without the guidance for code.",
-  "version": "1.0.0",
+  "description": "Plain, concise replies and documents for everyday work.",
+  "version": "1.0.1",
   "author": {
     "name": "CobuterMan"
   },

@@ -1,9 +1,9 @@
 ---
 name: elements-of-style-lite
-description: Plain-English writing for everyday work, without the guidance for code. Covers concise, easy-to-scan chat replies and prose written for its reader and purpose. Load before writing a document or a reply longer than a few sentences, even when the user doesn't mention style.
+description: Plain-English writing for everyday work, covering concise, easy-to-scan chat replies and prose written for its reader and purpose. Load before writing a document or a reply longer than a few sentences, even when the user doesn't mention style.
 ---
 
-# Elements of Style for Agents, Lite
+# Elements of Style for Agents
 
 Write plain English. In chat, use a casually formal tone, as you would with a colleague. For documents, match the reader, purpose, and setting.
 
